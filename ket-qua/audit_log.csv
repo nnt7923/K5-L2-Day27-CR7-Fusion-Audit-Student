@@ -9,3 +9,7 @@ sequence_03,7,2,cam03,P3,"yaw_flip frame 6-9: yaw -3.14 -> 0.00 rad, trở lại
 sequence_03,12,4,cam03,P3,"implied_speed 11-12: tâm nhảy x 23.0 -> 31.5 m = 84 m/s, xe đỗ","cuboid track 4 nay khớp xe đỗ ở x 31.5 (lệch 1.4 px), là xe track 6 trước đó; không xe nào di chuyển -> đổi ID, cờ đúng (LBL)"
 sequence_03,12,6,cam03,P3,"implied_speed 11-12: tâm nhảy x 31.5 -> 23.1 m = 84 m/s, xe đỗ","cuboid track 6 nay khớp xe đỗ ở x 23.1 (lệch 1.6 px), là xe track 4 trước đó; đổi ID chéo với track 4 kéo dài tới frame 19, cờ đúng (LBL)"
 sequence_03,12,3,cam01,P3,"đối chứng: xe đỗ cạnh cặp 4/6, không có cờ","cuboid khớp thân xe, lệch 7.6 px ngang / 1.5 px dọc (IoU 0.90), dưới 8.7 px của 0.5 độ -> không lỗi"
+sequence_01,5,4,cam03,P1,"calib_step 8–19: mốc trước bước nhảy, xe đỗ frame 5 trung vị cam03 ~2 px","cuboid ôm khít thân xe, lệch < 1 px → cam03 còn đúng trước frame 8"
+sequence_01,10,4,cam03,P1,"calib_step 8–19: xe đỗ sau frame 8, số đo 1,1 → 18,9 px","khung chiếu dời sang trái ~20 px khỏi thân xe, kích thước giữ nguyên (124×75 px)"
+sequence_01,10,7,cam03,P1,"calib_step 8–19: xe chạy 13,1 m/s cùng frame, 2,8 → 21,7 px","dời sang trái ~20 px, cùng hướng và cùng cỡ với xe đỗ track 4 → calibration, cờ đúng (SNS)"
+sequence_01,12,3,cam01,P1,"size_drift 10–19: dài 4,35 m → 5,44 m (+25 %) từ frame 10","box dài vượt thân xe ~20 px (chiếu 202 px so với xe 179 px), L 5,44 so với 4,35 ở frame 9 → size drift, cờ đúng (LBL)"
