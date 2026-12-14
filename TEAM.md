@@ -4,7 +4,7 @@
 
 - Tên nhóm (mã nhóm): CR7
 - Lớp / Level: L2
-- Nhánh thực hiện: A / B / C (chốt đầu buổi)
+- Nhánh thực hiện: C
 - Repo nhóm: `K5-L2-DAY27-CR7-FusionAudit`
 
 ## Thành viên

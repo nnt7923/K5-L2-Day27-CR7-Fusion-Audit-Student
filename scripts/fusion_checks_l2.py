@@ -25,6 +25,8 @@ DEFAULTS = {
     "min_points": 10, "match_gate_px": 120,
     "car_size_range": {"l": [3.0, 6.0], "w": [1.4, 2.3], "h": [1.2, 2.2]},
     "rules_on": ["calib_step", "moving_only", "size_plausible", "size_drift", "implied_speed", "no_support"],
+    # Nhánh B/C (nhóm CR7): ngưỡng cho point_drop và floating
+    "point_drop_ratio": 0.5, "point_drop_frames": 2, "ground_z": -1.8, "float_m": 0.3, "float_frames": 2,
 }
 RULES = {}
 
@@ -201,6 +203,59 @@ def no_support(ctx):
                 bad.append(row["frame"])
         for start, end in runs(bad, th["no_support_frames"]):
             out.append(flag(ctx, "support", "no_support", f"< {th['min_points']} pts", "", tid, start, end))
+    return out
+
+
+def box_points(ctx):
+    """Cache: ctx["box_points"][tid] -> list of LiDAR point counts inside the cuboid, one per row of the track."""
+    if "box_points" not in ctx:
+        clouds, counts = {}, {}
+        for tid, rows in ctx["tracks"].items():
+            counts[tid] = []
+            for row in rows:
+                if row["frame"] not in clouds:
+                    clouds[row["frame"]] = read_pcd_xyz(ctx["dir"] / f"lidar/{row['frame']:06d}.pcd")
+                cloud = clouds[row["frame"]]
+                above_floor = cloud[cloud[:, 2] > row["z"] - row["h"] / 2 + 0.2]
+                counts[tid].append(points_in_box(above_floor, row))
+        ctx["box_points"] = counts
+    return ctx["box_points"]
+
+
+@rule("point_drop")
+def point_drop(ctx):
+    """Nhánh B (CR7): số điểm LiDAR trong box tụt đột ngột so với trung vị 3 frame tốt gần nhất.
+
+    Bắt box trượt khỏi xe, box bị kéo sang vật khác hoặc xe bị che; khác no_support (box gần như rỗng)
+    vì so với chính track đó. Bỏ qua khi trung vị 3 frame trước < min_points (no_support lo phần đó).
+    """
+    th, out = ctx["th"], []
+    for tid, rows in ctx["tracks"].items():
+        pts = box_points(ctx)[tid]
+        bad, ratios, good = [], {}, list(pts[:3])
+        for i in range(3, len(rows)):
+            ref = float(np.median(good[-3:]))  # 3 frame tốt gần nhất, để frame đã tụt không kéo mốc xuống
+            if ref >= th["min_points"] and pts[i] < th["point_drop_ratio"] * ref:
+                bad.append(rows[i]["frame"])
+                ratios[rows[i]["frame"]] = pts[i] / ref
+            else:
+                good.append(pts[i])
+        for start, end in runs(bad, th["point_drop_frames"]):
+            worst = min(ratios[f] for f in range(start, end + 1))
+            out.append(flag(ctx, "support", "point_drop", f"{worst:.0%} of previous 3 frames", "", tid, start, end))
+    return out
+
+
+@rule("floating")
+def floating(ctx):
+    """Nhánh B (CR7): đáy cuboid lơ lửng hoặc chìm so với mặt đường ground_z quá float_m mét."""
+    th, out = ctx["th"], []
+    for tid, rows in ctx["tracks"].items():
+        offset = {r["frame"]: (r["z"] - r["h"] / 2) - th["ground_z"] for r in rows}
+        bad = [f for f, d in offset.items() if abs(d) > th["float_m"]]
+        for start, end in runs(bad, th["float_frames"]):
+            worst = max((offset[f] for f in range(start, end + 1)), key=abs)
+            out.append(flag(ctx, "label", "floating", f"bottom {worst:+.2f} m vs ground", "", tid, start, end))
     return out
 
 

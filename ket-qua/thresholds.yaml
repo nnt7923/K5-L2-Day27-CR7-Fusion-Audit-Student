@@ -1,0 +1,18 @@
+# Day 27 · ngưỡng nhóm CR7. Mỗi dòng một lý do lấy từ track_health_01..04.csv và park_vs_move.md (40 track, 12 camera × sequence).
+calib_deg: 0.5          # lý do: tiêu chí lô, không đổi (≈ 8,7 px ở fx = 1000); 10/12 camera có trung vị theo frame tối đa 4,4 px, 01/cam03 lên 18–20 px từ frame 8
+calib_min_frames: 3     # lý do: trung vị theo frame của camera sạch chưa frame nào vượt 8,7 px (max 4,4 px, n = 200 frame); đòi 3 frame liên tiếp để một frame nhiễu không thành cờ, lỗi thật kéo dài 10–12 frame
+moving_px: 5.0          # lý do: chênh xe chạy − xe đỗ theo frame ở camera sạch max 4,5 px (p95 2,3 px, n = 200 frame); 03/cam05 chênh 6–14 px ở frame 0–9, frame yếu nhất ≈ 6 px sát mặc định 6,0; 5,0 nằm giữa hai nhóm, thử 3,0 không sinh cờ sai ở seq 01, 02, 04
+moving_speed_ms: 3.0    # lý do: tốc độ trung vị xe đỗ 0,36–0,75 m/s (24 track), xe chạy 6,77–13,36 m/s (16 track); 3,0 nằm giữa khoảng trống, an toàn hơn 1,0 vốn sát xe đỗ nhanh nhất 0,75
+size_cv: 0.05           # lý do: 39/40 track size_cv ≤ 0,021, riêng 01/track 3 là 0,111; luật cờ khi lệch > 2 × 0,05 = 10 % so với 3 frame đầu, nằm giữa hai nhóm
+yaw_jump_deg: 90        # lý do: 39/40 track có bước yaw tối đa 0°, riêng 03/track 2 nhảy 180°; 90° là giữa hai cụm, vẫn bắt lật hướng mà không bắt xe rẽ thật
+v_max_car_ms: 40        # lý do: tốc độ tức thời lớn nhất của track thật 14,1 m/s; 03/track 4 và 6 nhảy 84,5 m/s; 40 ≈ 3 × max thật, dưới một nửa giá trị bất thường
+no_support_frames: 3    # lý do: mọi track thật có ≥ 336 điểm LiDAR trong box ở mọi frame; 04/track 90 có 0 điểm suốt 8 frame (4–11); 3 frame liên tiếp đủ chặn rơi điểm thoáng qua
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+point_drop_ratio: 0.5    # lý do: nhánh B, luật point_drop; số điểm trong box so với trung vị 3 frame trước ở 40 track sạch thấp nhất 0,72 (02/track 7 frame 18, xe chạy ra xa), p1 = 0,89; 0,5 chỉ bắt tụt hơn một nửa
+point_drop_frames: 2    # lý do: nhánh B; một frame tụt lẻ có thể do che khuất thoáng qua, đòi 2 frame liên tiếp
+ground_z: -1.8          # lý do: nhánh B, luật floating; điểm LiDAR thấp (p5) ở cả 4 sequence là −1,81 m, trung vị đáy box của 40 track −1,80 m
+float_m: 0.3            # lý do: nhánh B; đáy box của mọi track sạch nằm trong −1,90 … −1,71 m (lệch mặt đường ≤ 0,10 m); 0,3 m gấp 3 lần nhiễu
+float_frames: 2         # lý do: nhánh B; đòi 2 frame liên tiếp để một frame gán nhãn lệch không thành cờ
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, point_drop, floating]
