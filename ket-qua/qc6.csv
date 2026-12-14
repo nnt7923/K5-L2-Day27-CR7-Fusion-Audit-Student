@@ -1,0 +1,7 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_02,cam01,none,khong,0,0,,Release,
+sequence_02,cam03,none,khong,0,0,,Release,
+sequence_02,cam05,none,khong,0,0,,Release,
+sequence_04,cam01,none,khong,1,0,LBL,Rework,"Chỉ track 5 (xe đỗ): gán lại cuboid l=9,50 m về cỡ xe con 3–6 m; mở lại cam01 frame 10 trên CVAT task D27-CR7-seq04 (cuboid khớp ảnh) và chạy lại size_plausible = 0 cờ; các track còn lại của cam01 giữ nguyên"
+sequence_04,cam03,none,khong,1,0,LBL,Rework,"Chỉ track 5 (cùng cuboid sai l=9,50 m, chiếu cam03 rộng 289 × cao 98 px so với detection 328 × 154 px): sửa cùng lần với cam01; chạy lại size_plausible = 0 cờ; các track còn lại của cam03 giữ nguyên"
+sequence_04,cam05,none,khong,2,0,MDL,Rework,"Track 90 (box ma frame 4–11, 0 điểm LiDAR): xóa hoặc xác nhận lại box trên CVAT cam05 frame 6; chạy lại no_support = 0 cờ; track 5 cũng hiện ở cam05 (156 × 68 px so với detection 176 × 108 px) và được sửa cùng lần với cam01; các track thật còn lại giữ nguyên"
