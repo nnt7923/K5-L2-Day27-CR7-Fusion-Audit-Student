@@ -4,7 +4,7 @@
 
 - Họ tên: Ngô Ngọc Trường
 - MSSV: 2A202603329
-- Email: ...
+- Email: nntruong79230@gmail.com
 - Bí danh & vai trò trong nhóm: P5 · Điều phối / trưởng nhóm
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể
