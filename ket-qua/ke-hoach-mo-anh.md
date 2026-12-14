@@ -24,3 +24,33 @@ Mỗi dòng mở xong: người xem báo Hiếu (P3) ghi `audit_log.csv` (`reaso
 | 14 | seq04 (Phú) | sequence_04 | 6 | 90 | cam05 | no_support 4–11 | 0 điểm LiDAR trong box suốt frame 4–11 (track thật ≥ 336 điểm) | Không có xe trong ảnh tại hộp → box ma |
 
 Ghi chú số đo cho `check_report.md`: ở 03/cam05, track 8 và 10 lệch 20–80 px vì nằm gần mép ảnh / ra khỏi khung, không dùng làm bằng chứng đồng bộ.
+
+## Seq05 (hold-out, sau tag `lock-d27`)
+
+`flags_holdout.csv` chạy **một lần** lúc 15:54 với ngưỡng đã khóa: 3 cờ. Phân tích thêm (không chạy lại bộ kiểm tra): `ket-qua/track_health_05.csv`, `ket-qua/park_vs_move_05.md`.
+
+| Cờ | Số đo |
+| --- | --- |
+| calib_step cam01 frame 12–19, 0,75° | Trung vị theo frame cam01: 2–3 px ở frame 0–11, 12–15 px từ frame 12; xe đỗ track 4: 1,5 → 14,0 px, xe chạy track 9 (11,3 m/s): 1,5 → 11,6 px; CUSUM bắt đầu 12 (báo ở 14); Theil–Sen chặn 13,0 px, dốc −0,12 → calibration. cam03, cam05 sạch (≤ 4 px). |
+| implied_speed track 3 và 8, frame 14→15 (95 / 91 m/s) | Track 3 (xe đỗ, x 18,9; y −6,0) nhảy sang (13,6; 1,8) = chỗ xe chạy track 8; track 8 nhảy về (18,9; −6,0) và đứng yên tới frame 19 → đổi ID chéo xe đỗ ↔ xe chạy từ frame 15. |
+
+Không thấy dấu hiệu khác dưới ngưỡng: size_cv ≤ 0,009, yaw jump 0°, mọi box ≥ 332 điểm LiDAR, không lệch đồng bộ (chênh chạy − đỗ cam03 0,3 px, cam05 −0,1 px).
+
+Kế hoạch **6 lượt** (máy seq05, Trường) → tổng 20/30, seq05 6/10:
+
+| # | seq | frame | track | cam | Cờ / luật | Lý do mở (`reason`) | Cần nhìn gì |
+| --: | --- | --: | --: | --- | --- | --- | --- |
+| 15 | sequence_05 | 10 | 4 | cam01 | calib_step 12–19 | mốc trước bước nhảy: xe đỗ cam01 frame 10 lệch 2,2 px | Hộp ôm khít thân xe |
+| 16 | sequence_05 | 14 | 4 | cam01 | calib_step 12–19 | xe đỗ sau frame 12: 2,2 → 15,1 px | Hộp dời khỏi thân xe, bao nhiêu px, hướng nào |
+| 17 | sequence_05 | 14 | 7 | cam01 | calib_step 12–19 | xe chạy 7,9 m/s cùng frame lệch 11,5 px | Dời cùng hướng, cỡ tương đương xe đỗ → calibration |
+| 18 | sequence_05 | 15 | 3 | cam03 | implied_speed 14–15 | track 3 (xe đỗ) nhảy 95 m/s sang chỗ xe chạy track 8 (dùng cam03 vì cam01 đang lệch calib) | Hộp ID 3 nay nằm trên xe đang chạy |
+| 19 | sequence_05 | 15 | 8 | cam05 | implied_speed 14–15 | track 8 (xe chạy) nhảy 91 m/s về chỗ xe đỗ, đứng yên tới frame 19 | Hộp ID 8 nay nằm trên xe đỗ → đổi ID chéo |
+| 20 | sequence_05 | 14 | 4 | cam03 | đối chứng calib | cùng xe đỗ track 4, cam03 lệch 3,6 px | Hộp khớp → lỗi chỉ ở cam01 (tùy chọn) |
+
+### Nháp quyết định seq05 cho Phú (chép vào `qc6.csv` / `decision.md` sau khi mở ảnh xác nhận)
+
+```text
+sequence_05,cam01,12,khong,2,0,SNS,Rework,"cam01 từ frame 12: hiệu chuẩn lại ngoại tham số (lệch 0,75°, xe đỗ 1,5 → 14,0 px, xe chạy 1,5 → 11,6 px); frame 0–11 giữ; chạy lại calib_step = 0 cờ; đổi ID track 3 ↔ 8 từ frame 15 sửa cùng lần"
+sequence_05,cam03,none,khong,1,0,LBL,Rework,"Chỉ track 3 và 8 từ frame 15: hoán lại ID (đổi chéo xe đỗ ↔ xe chạy); chạy lại implied_speed = 0 cờ; calib/đồng bộ cam03 trong ngưỡng"
+sequence_05,cam05,none,khong,1,0,LBL,Rework,"Chỉ track 3 và 8 từ frame 15: hoán lại ID cùng lần với cam03; chạy lại implied_speed = 0 cờ; calib/đồng bộ cam05 trong ngưỡng"
+```
