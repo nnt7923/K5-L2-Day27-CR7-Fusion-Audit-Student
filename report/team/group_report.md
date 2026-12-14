@@ -26,7 +26,20 @@ Tóm tắt cờ phát hiện trong `ket-qua/flags_holdout.csv` sau tag `lock-d27
 
 Tổng hợp quyết định theo đơn vị nhỏ nhất (chi tiết trong `ket-qua/qc6.csv` và `ket-qua/decision.md`):
 
-...
+| Sequence | Đơn vị | Quyết định | Con số chính | Điều kiện mở lại |
+| --- | --- | --- | --- | --- |
+| 01 | cam03 từ frame 8 | Rework `SNS` | xe đỗ 1,1 → 18,9 px, xe chạy 2,8 → 21,7 px, ≈ 1,1° | Hiệu chỉnh extrinsic cam03, `calib_step` = 0 cờ |
+| 01 | track 3 từ frame 10 | Rework `LBL` | dài 4,35 → 5,44 m (+25 %) | Trả kích thước, `size_drift` = 0 cờ |
+| 02 | cả sequence | Release | 0 cờ / 8 luật, mọi camera ≤ 3,1 px | — |
+| 03 | cam05 frame 0–9 | Rework `SNS` | xe đỗ 2,1 px, xe chạy 9,6 px, dốc 1,98 px per m/s | Đồng bộ lại dấu thời gian cam05, `moving_only` = 0 cờ; kiểm thêm frame 10–14 |
+| 03 | track 2 frame 6–9 | Rework `LBL` | yaw lật 180° | Trả yaw, `yaw_flip` = 0 cờ |
+| 03 | track 4 ↔ 6 từ frame 12 | Rework `LBL` | nhảy 84 m/s, đổi ID chéo | Hoán ID, `implied_speed` = 0 cờ |
+| 04 | track 5 cả sequence | Rework `LBL` | l = 9,50 m (xe con 3–6 m) | Gán lại kích thước, `size_plausible` = 0 cờ |
+| 04 | track 90 frame 4–11 | Rework `MDL` | 0 điểm LiDAR (track thật ≥ 336) | Xóa box ma, `no_support` = 0 cờ |
+| 05 | cam01 từ frame 12 | Rework `SNS` | xe đỗ 2,2 → 15,1 px, xe chạy → 11,5 px, ≈ 0,75° | Hiệu chỉnh extrinsic cam01, `calib_step` = 0 cờ |
+| 05 | track 3 ↔ 8 từ frame 15 | Rework `LBL` | nhảy 95 / 91 m/s, đổi ID xe đỗ ↔ xe chạy | Hoán ID, `implied_speed` = 0 cờ |
+
+Các camera và đoạn không nêu ở trên: Release (độ lệch ≤ 4,4 px, chênh chạy − đỗ ≤ 4,5 px).
 
 ## 5. Tổng hợp đóng góp và phần nâng cao (nếu có)
 
