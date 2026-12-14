@@ -7,10 +7,10 @@ sequence_02,cam03,none,khong,0,0,,Release,
 sequence_02,cam05,none,khong,0,0,,Release,
 sequence_03,cam01,none,khong,0,0,,Release,
 sequence_03,cam03,none,khong,3,0,LBL,Rework,"Sửa nhãn trên dữ liệu: track 2 yaw lật 180° frame 6–9 trả về hướng frame 5 và 10; track 4 và 6 đổi ID chéo từ frame 11 đến 19, hoán lại ID; chạy lại yaw_flip và implied_speed = 0 cờ"
-sequence_03,cam05,0–9,co,1,0,SNS,Rework,"Cam05 frame 0–9: kiểm lại dấu thời gian cam05 so với LiDAR, đồng bộ lại; chạy lại moving_only = 0 cờ; kiểm thêm frame 10–14 (xe chạy còn lệch 4,4 px, CUSUM báo tới 14); các frame ≥ 15 và cam01, cam03 giữ nguyên về đồng bộ"
+sequence_03,cam05,none,co,1,0,SNS,Rework,"Cam05 frame 0–9: kiểm lại dấu thời gian cam05 so với LiDAR, đồng bộ lại; chạy lại moving_only = 0 cờ; kiểm thêm frame 10–14 (xe chạy còn lệch 4,4 px, CUSUM báo tới 14); các frame ≥ 15 và cam01, cam03 giữ nguyên về đồng bộ"
 sequence_04,cam01,none,khong,1,0,LBL,Rework,"Chỉ track 5 (xe đỗ): gán lại cuboid l=9,50 m về cỡ xe con 3–6 m; mở lại cam01 frame 10 trên CVAT task D27-CR7-seq04 (cuboid khớp ảnh) và chạy lại size_plausible = 0 cờ; các track còn lại của cam01 giữ nguyên"
-sequence_04,cam03,none,khong,1,0,LBL,Rework,"Chỉ track 5 (cùng cuboid sai l=9,50 m, chiếu cam03 rộng 289 × cao 98 px so với detection 328 × 154 px): sửa cùng lần với cam01; chạy lại size_plausible = 0 cờ; các track còn lại của cam03 giữ nguyên"
-sequence_04,cam05,none,khong,2,0,MDL,Rework,"Track 90 (box ma frame 4–11, 0 điểm LiDAR): xóa hoặc xác nhận lại box trên CVAT cam05 frame 6; chạy lại no_support = 0 cờ; track 5 cũng hiện ở cam05 (156 × 68 px so với detection 176 × 108 px) và được sửa cùng lần với cam01; các track thật còn lại giữ nguyên"
-sequence_05,cam01,12,khong,1,0,SNS,Rework,"Cam01 từ frame 12 đến 19: hiệu chỉnh lại extrinsic (xoay ≈ 0,75°; xe đỗ và xe chạy cùng lệch −10 … −22 px; đã xác nhận trên CVAT frame 12); chạy lại calib_step = 0 cờ; kèm sửa nhãn đổi ID track 3 và 8 từ frame 15 (số đo từ nhãn, chưa thấy rõ trên CVAT)"
-sequence_05,cam03,none,khong,0,0,,Release,
-sequence_05,cam05,none,khong,0,0,,Release,
+sequence_04,cam03,none,khong,0,0,,Release,
+sequence_04,cam05,none,khong,1,0,MDL,Rework,"Track 90 (box ma frame 4–11, 0 điểm LiDAR): xóa hoặc xác nhận lại box trên CVAT cam05 frame 6; chạy lại no_support = 0 cờ; các track thật (≥ 336 điểm) giữ nguyên"
+sequence_05,cam01,12,khong,1,0,SNS,Rework,"Cam01 từ frame 12 đến 19: hiệu chỉnh lại extrinsic (xoay ≈ 0,75°; xe đỗ và xe chạy cùng lệch −10 … −22 px); chạy lại calib_step = 0 cờ"
+sequence_05,cam03,none,khong,1,0,LBL,Rework,Chỉ track 3 và 8 từ frame 15: hoán lại ID; chạy lại implied_speed = 0 cờ
+sequence_05,cam05,none,khong,1,0,LBL,Rework,Chỉ track 3 và 8 từ frame 15: hoán lại ID; chạy lại implied_speed = 0 cờ
