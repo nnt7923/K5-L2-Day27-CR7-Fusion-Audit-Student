@@ -1,1 +1,4 @@
 seq,frame,track_id,cam,reviewer,reason,finding
+sequence_02,10,7,cam01,P2,"seq02 0 cờ; kiểm ngẫu nhiên xe chạy nhanh nhất 13.1 m/s","cuboid ôm khít điểm LiDAR và khớp sát thân xe trên cam01 (trung vị 2.3 px), không thấy lệch"
+sequence_04,10,5,cam01,P4,"size_plausible frame 0-19: l = 9.50 m (xe con 3-6 m)","cuboid 9.5 m dài vượt hẳn thân xe, gấp khoảng đôi bề ngang xe; chiếu 155x67 px so với 2D 175x103 px -> cờ đúng (LBL)"
+sequence_04,6,90,cam05,P4,"no_support frame 4-11: 0 điểm LiDAR trong box (track thật >= 336 điểm)","hộp nằm trên mặt đường trống cạnh xe, không có xe; Top/Side/Front không có điểm LiDAR -> box ma, cờ đúng (MDL)"
