@@ -4,7 +4,7 @@
 
 - Họ tên: Nguyễn Đình Phú
 - MSSV: 2A202603333
-- Email: (xem TEAM.md)
+- Email: nguyendinhphu200@gmail.com
 - Bí danh & vai trò trong nhóm: P4 · Trưởng QC
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể
