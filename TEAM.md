@@ -13,7 +13,7 @@ Dùng cột `Bí danh` (`P1` … `P5`) khi ghi cột `reviewer` trong `ket-qua/a
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
-|   1 | Vũ Văn Long | 2A202603312 | ... | P1 | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố); máy CVAT seq01 |
+|   1 | Vũ Văn Long | 2A202603312 | longvu16082k4@gmail.com | P1 | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố); máy CVAT seq01 |
 |   2 | Trần Nguyễn Hữu Phúc | 2A202603303 | ... | P2 | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp, chạy hold-out seq05); máy CVAT seq02 |
 |   3 | Đỗ Trung Hiếu | 2A202603340 | ... | P3 | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt, người duy nhất ghi nhật ký); máy CVAT seq03 |
 |   4 | Nguyễn Đình Phú | 2A202603333 | ... | P4 | Trưởng QC (`qc6.csv`, `decision.md`, kiểm mỗi nhận định có một con số); máy CVAT seq04 |
@@ -25,9 +25,9 @@ Mỗi thành viên chạy CVAT offline trên máy mình (`http://localhost:8080`
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: 4 (0,36 m/s, l × w × h = 4,35 × 1,80 × 1,46 m). Frame 0: ô Top/Side thấy điểm LiDAR phủ đúng 4 cạnh cuboid, điểm ra ngoài box xa nhất 0,03 m; khung chiếu trùng khối xe ở cam01/cam03/cam05, lệch 2,9 / 2,0 / 4,0 px so với detection 2D.
+- Xe chạy track: 7 (13,05 m/s, 4,78 × 1,88 × 1,47 m). Frame 0: điểm LiDAR phủ đúng cuboid (ra ngoài ≤ 0,03 m); khung chiếu lệch 1,1 / 2,9 / 3,0 px ở cam01/cam03/cam05, ngang xe đỗ (không có dấu hiệu lệch đồng bộ).
+- Nhân chứng đang bất đồng (nếu có): Không, ở frame 0 cả ba (điểm LiDAR, ảnh, cuboid) đồng ý. Hai điểm dễ nhầm khi xem: (1) box trông "chật", điểm chạm/tràn mép box, nhưng đo lại đám điểm bằng đúng kích thước box và tràn ≤ 0,06 m ở cả 10 track: điểm mô phỏng nằm trên bề mặt box cộng nhiễu, không phải lỗi; (2) ở cam03 track 9 đứng trước che track 7, phải ẩn track 9 mới so được. Số liệu báo cam03 lệch từ frame 8 (frame 10: track 4 lệch 19,9 px, track 7 lệch 22,4 px, xe đỗ và xe chạy như nhau → nghi calibration), sẽ kiểm ở lượt mở ảnh #2–3.
 
 ## Cá nhân
 
