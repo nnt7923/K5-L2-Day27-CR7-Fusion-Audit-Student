@@ -16,7 +16,12 @@
 
 ## 3. Bằng chứng
 
-- Các tệp và hạng mục đã phụ trách trong `ket-qua/`: đã tạo task CVAT 3D `D27-CR7-seq02` và kiểm lượt #5 (`sequence_02`, frame 10, `track 7`, `cam01`, báo P3 ghi `audit_log.csv`); đã chạy và push `ket-qua/track_health_01.csv` đến `ket-qua/track_health_04.csv` (commit `fd1f834`) làm căn cứ chốt `ket-qua/thresholds.yaml`; phụ trách cập nhật cột `checked`/`correct` trên `ket-qua/flags_01.csv` đến `ket-qua/flags_04.csv` (`flags_02.csv` có 0 cờ), chạy `ket-qua/flags_holdout.csv` một lần trên `sequence_05` sau mốc tag `lock-d27`, và chuẩn bị Slide 4 (`ket-qua/present.pdf`) về kết quả `sequence_05`.
+- Các tệp và hạng mục đã phụ trách trong `ket-qua/`:
+  - Tạo task CVAT 3D `D27-CR7-seq02` và kiểm lượt #5 (`sequence_02`, frame 10, `track 7`, `cam01`, ghi trong `ket-qua/audit_log.csv` dòng 2).
+  - Xuất và push `ket-qua/track_health_01.csv` đến `ket-qua/track_health_04.csv` (commit `fd1f834`) làm căn cứ chốt `ket-qua/thresholds.yaml`.
+  - Cập nhật cột `checked`/`correct` (`yes`/`yes`) cho đủ 8/8 cờ trên `ket-qua/flags_01.csv`, `ket-qua/flags_03.csv`, `ket-qua/flags_04.csv` (`ket-qua/flags_02.csv` có 0 cờ) qua các commit `7c24c6a`, `65633c5`.
+  - Chạy `ket-qua/flags_holdout.csv` đúng 1 lần trên `sequence_05` sau mốc tag `lock-d27` (`8065e42`, commit `86496b3`): phát hiện 3 cờ (`calib_step` trên `cam01` frame 12–19 `0.75 deg`; `implied_speed` trên `track 3` `95 m/s` và `track 8` `91 m/s` ở frame 14–15), qua `python -m labkit --checkpoint holdout`.
+  - Phụ trách nội dung Slide 4 (`ket-qua/present.pdf`) trình bày kết quả `sequence_05`.
 
 ## 4. Exit ticket (3 câu)
 
